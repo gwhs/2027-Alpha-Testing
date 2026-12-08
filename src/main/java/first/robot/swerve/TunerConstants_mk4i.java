@@ -243,7 +243,7 @@ public class TunerConstants_mk4i {
    * program,.
    */
   public static SwerveSubsystem createDrivetrain() {
-    return new SwerveSubsystem(RobotContainer.controller);
+    return new SwerveSubsystem();
   }
 
   /** Swerve Drive class utilizing CTR Electronics' Phoenix 6 API with the selected device types. */

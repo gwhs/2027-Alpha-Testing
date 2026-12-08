@@ -106,9 +106,17 @@ public class SwerveSubsystem extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder
    * @param drivetrainConstants Drivetrain-wide constants for the swerve drive
    * @param modules Constants for each specific module
    */
-  public SwerveSubsystem(
-      SwerveDrivetrainConstants drivetrainConstants, SwerveModuleConstants<?, ?, ?>... modules) {
-    super(TalonFX::new, TalonFX::new, CANcoder::new, drivetrainConstants, modules);
+    public SwerveSubsystem(){
+      SwerveDrivetrainConstants drivetrainConstants = TunerConstants_mk5n.DrivetrainConstants;
+      SwerveModuleConstants<?, ?, ?> frontLeft = TunerConstants_mk5n.FrontLeft;
+      SwerveModuleConstants<?, ?, ?> frontRight = TunerConstants_mk5n.FrontRight;
+      SwerveModuleConstants<?, ?, ?> backLeft = TunerConstants_mk5n.BackLeft;
+      SwerveModuleConstants<?, ?, ?> backRight = TunerConstants_mk5n.BackRight;
+
+      SwerveModuleConstants<?, ?, ?>[] modules = {frontLeft, frontRight, backLeft, backRight};
+      
+      super(TalonFX::new, TalonFX::new, CANcoder::new, drivetrainConstants, modules);
+   //double check
 
     registerAlerts();
 
@@ -129,17 +137,7 @@ public class SwerveSubsystem extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder
       backRightTurnStatorCurrent);
   }
 
-  public SwerveSubsystem(){
-      SwerveDrivetrainConstants drivetrainConstants = TunerConstants_mk5n.DrivetrainConstants;
-      SwerveModuleConstants<?, ?, ?> frontLeft = TunerConstants_mk5n.FrontLeft;
-      SwerveModuleConstants<?, ?, ?> frontRight = TunerConstants_mk5n.FrontRight;
-      SwerveModuleConstants<?, ?, ?> backLeft = TunerConstants_mk5n.BackLeft;
-      SwerveModuleConstants<?, ?, ?> backRight = TunerConstants_mk5n.BackRight;
 
-      SwerveModuleConstants<?, ?, ?>[] modules = {frontLeft, frontRight, backLeft, backRight};
-      
-      super(TalonFX::new, TalonFX::new, CANcoder::new, drivetrainConstants, modules);
-  } //double check
 
   private void configureAutoBuilder() {
     var config =
