@@ -4,10 +4,13 @@
 
 package first.robot;
 
+import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import org.wpilib.command2.Command;
 import org.wpilib.command2.Commands;
 
 public class RobotContainer {
+  public static SwerveDrivetrainConstants controller;
+
   public RobotContainer() {
     configureBindings();
   }
@@ -17,4 +20,6 @@ public class RobotContainer {
   public Command getAutonomousCommand() {
     return Commands.print("No autonomous command configured");
   }
+
+  public void periodic() {}
 }
