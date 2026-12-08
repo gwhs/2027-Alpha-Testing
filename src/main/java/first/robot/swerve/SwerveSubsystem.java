@@ -9,6 +9,7 @@ import com.ctre.phoenix6.configs.TalonFXConfiguration;
 import com.ctre.phoenix6.hardware.CANcoder;
 import com.ctre.phoenix6.hardware.Pigeon2;
 import com.ctre.phoenix6.hardware.TalonFX;
+import com.ctre.phoenix6.mechanisms.DifferentialMechanism.DeviceConstructor;
 import com.ctre.phoenix6.swerve.SwerveDrivetrain;
 import com.ctre.phoenix6.swerve.SwerveDrivetrainConstants;
 import com.ctre.phoenix6.swerve.SwerveModule.DriveRequestType;
@@ -128,13 +129,16 @@ public class SwerveSubsystem extends SwerveDrivetrain<TalonFX, TalonFX, CANcoder
       backRightTurnStatorCurrent);
   }
 
-  public SwerveSubsystem(
-      SwerveDrivetrainConstants drivetrainConstants,
-      SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, ?> frontLeft,
-      SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, ?> frontRight,
-      SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, ?> backLeft,
-      SwerveModuleConstants<TalonFXConfiguration, TalonFXConfiguration, ?> backRight) {
-    this(drivetrainConstants, new SwerveModuleConstants[] { frontLeft, frontRight, backLeft, backRight });
+  public SwerveSubsystem(){
+      SwerveDrivetrainConstants drivetrainConstants = TunerConstants_mk5n.DrivetrainConstants;
+      SwerveModuleConstants<?, ?, ?> frontLeft = TunerConstants_mk5n.FrontLeft;
+      SwerveModuleConstants<?, ?, ?> frontRight = TunerConstants_mk5n.FrontRight;
+      SwerveModuleConstants<?, ?, ?> backLeft = TunerConstants_mk5n.BackLeft;
+      SwerveModuleConstants<?, ?, ?> backRight = TunerConstants_mk5n.BackRight;
+
+      SwerveModuleConstants<?, ?, ?>[] modules = {frontLeft, frontRight, backLeft, backRight};
+      
+      super(TalonFX::new, TalonFX::new, CANcoder::new, drivetrainConstants, modules);
   } //double check
 
   private void configureAutoBuilder() {
